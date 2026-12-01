@@ -41,8 +41,6 @@ public class PDFOutline {
     }
 
     public void addBundleItem(SortableBundleItem item) {
-        log.debug("AddBundleItem AddItem title {}", item.getTitle());
-
         PDDocumentOutline bundleOutline = new PDDocumentOutline();
         document.getDocumentCatalog().setDocumentOutline(bundleOutline);
         bundleOutline.openNode();
@@ -83,7 +81,6 @@ public class PDFOutline {
     }
 
     public void addItem(SortableBundleItem item, int page) {
-        log.debug("AddItem title {}", item.getTitle());
         PDOutlineItem outlineItem = new PDOutlineItem();
         outlineItem.setDestination(document.getPage(page));
         outlineItem.setTitle(trimOutlineTitle(item.getTitle()));
@@ -94,7 +91,6 @@ public class PDFOutline {
     }
 
     public void addItem(int page, String title) {
-        log.debug("AddItem title {}", title);
         PDOutlineItem outlineItem = new PDOutlineItem();
         outlineItem.setDestination(document.getPage(page));
         outlineItem.setTitle(title);
@@ -263,20 +259,16 @@ public class PDFOutline {
 
             if (Objects.isNull(pdDestination) && outlineItem.getAction() instanceof PDActionGoTo pdActionGoTo) {
                 pdDestination = pdActionGoTo.getDestination();
-                log.debug("PDActionGoTo Title: {}", outlineItem.getTitle());
             }
 
             if (pdDestination instanceof PDNamedDestination pdNamedDestination) {
                 pdDestination = documentCatalog.findNamedDestinationPage(pdNamedDestination);
-                log.debug("PDNamedDestination Title: {}", outlineItem.getTitle());
             }
 
             if (pdDestination instanceof PDPageDestination pdPageDestination) {
                 if (outlineItem.getTitle() == null) {
                     outlineItem.setTitle("   ");
                 }
-                log.debug("outlineItem Title: {}: dest page num{}",
-                    outlineItem.getTitle(), pdPageDestination.retrievePageNumber());
                 return Math.max(pdPageDestination.retrievePageNumber(), 0);
             }
         } catch (Exception e) {

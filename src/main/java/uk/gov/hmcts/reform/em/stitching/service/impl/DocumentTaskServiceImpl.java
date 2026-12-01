@@ -50,7 +50,6 @@ public class DocumentTaskServiceImpl implements DocumentTaskService {
     @Override
     @Transactional
     public DocumentTaskDTO save(DocumentTaskDTO documentTaskDto) {
-        log.debug("Request to save DocumentTask : {}", documentTaskDto);
         DocumentTask documentTask = documentTaskMapper.toEntity(documentTaskDto);
         documentTask.setVersion(buildInfo.getBuildNumber());
         documentTask = documentTaskRepository.save(documentTask);

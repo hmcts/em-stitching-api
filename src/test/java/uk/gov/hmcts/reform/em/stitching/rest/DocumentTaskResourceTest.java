@@ -84,7 +84,7 @@ class DocumentTaskResourceTest {
         });
 
         ResponseEntity<DocumentTaskDTO> response = documentTaskResource.createDocumentTask(
-            documentTaskDTO, AUTH_HEADER_VALUE, mockHttpServletRequest
+            documentTaskDTO, AUTH_HEADER_VALUE
         );
 
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
@@ -102,7 +102,7 @@ class DocumentTaskResourceTest {
         documentTaskDTO.setId(DEFAULT_ID);
 
         BadRequestAlertException exception = assertThrows(BadRequestAlertException.class, () ->
-            documentTaskResource.createDocumentTask(documentTaskDTO, AUTH_HEADER_VALUE, mockHttpServletRequest)
+            documentTaskResource.createDocumentTask(documentTaskDTO, AUTH_HEADER_VALUE)
         );
 
         assertEquals("A new documentTask cannot already have an ID", exception.getMessage());
@@ -145,7 +145,7 @@ class DocumentTaskResourceTest {
         when(documentTaskService.save(any(DocumentTaskDTO.class))).thenThrow(serviceExceptionToThrow);
 
         DocumentTaskProcessingException exception = assertThrows(DocumentTaskProcessingException.class, () ->
-            documentTaskResource.createDocumentTask(documentTaskDTO, AUTH_HEADER_VALUE, mockHttpServletRequest)
+            documentTaskResource.createDocumentTask(documentTaskDTO, AUTH_HEADER_VALUE)
         );
 
         assertEquals(expectedDtpMessage, exception.getMessage());
