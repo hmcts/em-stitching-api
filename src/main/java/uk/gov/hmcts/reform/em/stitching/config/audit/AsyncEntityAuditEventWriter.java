@@ -84,8 +84,6 @@ public class AsyncEntityAuditEventWriter {
             auditedEntity.setModifiedDate(entity.getLastModifiedDate());
             calculateVersion(auditedEntity);
         }
-        log.trace("Prepared audit entity for [{} ID: {}] with version {}",
-            auditedEntity.getEntityType(), auditedEntity.getEntityId(), auditedEntity.getCommitVersion());
         return auditedEntity;
     }
 
