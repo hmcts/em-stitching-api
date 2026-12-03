@@ -130,11 +130,11 @@ public class TableOfContents {
         }
 
         if (!visited.add(item)) {
-            logger.warn("Circular reference detected in PDF outline for document: {}", documentTitle);
+            logger.warn("Circular reference detected in PDF outline");
             return;
         }
         if (depth > MAX_OUTLINE_DEPTH) {
-            logger.warn("Outline depth limit exceeded for document: {}", documentTitle);
+            logger.warn("Outline depth limit exceeded");
             return;
         }
 
@@ -166,7 +166,7 @@ public class TableOfContents {
             int noOfLines = splitString(item.getTitle(), actualLineWidth,
                 new PDType1Font(Standard14Fonts.FontName.HELVETICA), FONT_SIZE_SUBTITLES).length;
 
-            PDPage destination = getDestinationPage(item, basePageNumber, documentTitle);
+            PDPage destination = getDestinationPage(item, basePageNumber);
 
             addSubtitleLink(
                 document,
@@ -184,7 +184,7 @@ public class TableOfContents {
         }
     }
 
-    private PDPage getDestinationPage(PDOutlineItem item, int basePageNumber, String documentTitle)
+    private PDPage getDestinationPage(PDOutlineItem item, int basePageNumber)
         throws IOException {
         PDDestination pdDestination = item.getDestination();
 
@@ -199,8 +199,7 @@ public class TableOfContents {
                 if (targetPageIndex < document.getNumberOfPages()) {
                     return document.getPage(targetPageIndex);
                 } else {
-                    logger.warn("Calculated page index {} is out of bounds for document {}",
-                        targetPageIndex, documentTitle);
+                    logger.warn("Calculated page index {} is out of bounds", targetPageIndex);
                 }
             }
         } else if (Objects.nonNull(pdDestination)) {

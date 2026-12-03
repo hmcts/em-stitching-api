@@ -231,7 +231,7 @@ public final class PDFUtility {
                 currentLineWidth = 0;
                 currentLineWidth = addWordToCurrentLine(stringBuilder, currentLineWidth, word, wordWidth);
             } catch (IllegalArgumentException illegalArgumentException) {
-                log.info("actual word :{} and text is :{} ", word, text);
+                log.info("Unexpected character in text.", illegalArgumentException);
             }
         }
         processLine(lines, stringBuilder);

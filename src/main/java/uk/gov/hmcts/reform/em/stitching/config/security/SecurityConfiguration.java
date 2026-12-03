@@ -27,6 +27,8 @@ import uk.gov.hmcts.reform.authorisation.filters.ServiceAuthFilter;
 import java.util.List;
 import java.util.Set;
 
+import static org.apache.commons.text.StringEscapeUtils.escapeJava;
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity()
@@ -89,7 +91,10 @@ public class SecurityConfiguration {
         if (iss instanceof String issuer && allowedIssuerSet.contains(issuer)) {
             return true;
         }
-        log.warn("JWT rejected: issuer not allowed. iss={}", iss);
+        log.atWarn()
+            .setMessage("JWT rejected: issuer not allowed. iss={}")
+            .addArgument(() -> escapeJava(String.valueOf(iss)))
+            .log();
         return false;
     }
 }
