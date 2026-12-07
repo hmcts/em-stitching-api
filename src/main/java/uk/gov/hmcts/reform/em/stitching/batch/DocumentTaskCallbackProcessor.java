@@ -84,9 +84,8 @@ public class DocumentTaskCallbackProcessor implements ItemProcessor<DocumentTask
                         HTTP Callback failed.
                         Status: %d.
                         Bundle-Id : %d
-                        Response Body: %s.""",
-                    response.code(),documentTask.getBundle().getId(),
-                    response.body().toString()),5000);
+                        """,
+                    response.code(),documentTask.getBundle().getId()), 5000);
                 documentTask.getCallback().setFailureDescription(warnMessage);
                 log.warn(warnMessage);
                 documentTask.getCallback().setAttempts(callBackAttempts);

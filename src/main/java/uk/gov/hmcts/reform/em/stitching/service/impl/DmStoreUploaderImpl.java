@@ -7,8 +7,6 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import org.json.JSONObject;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import uk.gov.hmcts.reform.authorisation.generators.AuthTokenGenerator;
@@ -25,8 +23,6 @@ import static uk.gov.hmcts.reform.em.stitching.service.CloseableCloser.close;
 
 @Service
 public class DmStoreUploaderImpl implements DmStoreUploader {
-
-    private final Logger log = LoggerFactory.getLogger(DmStoreUploaderImpl.class);
 
     private final OkHttpClient okHttpClient;
 
@@ -111,12 +107,6 @@ public class DmStoreUploaderImpl implements DmStoreUploader {
     private void uploadNewDocumentVersion(File file, DocumentTask documentTask) throws DocumentTaskProcessingException {
         Response response = null;
         try {
-            if (log.isDebugEnabled()) {
-                log.debug("Uploading new document version '{}' for {}",
-                    StringFormattingUtils.generateFileName(documentTask.getBundle().getFileName()),
-                    documentTask);
-            }
-
             MultipartBody requestBody = new MultipartBody
                     .Builder()
                     .setType(MultipartBody.FORM)

@@ -38,15 +38,13 @@ public class CallableEndpointValidator implements ConstraintValidator<CallableEn
     @Override
     public boolean isValid(String urlString, ConstraintValidatorContext context) {
 
-        log.info("Validating callback urlString : {} for environment {} with allowedHosts {}",
-                urlString, env, allowedHosts);
         if (StringUtils.isBlank(urlString)) {
-            log.warn("CallBack URL is blank; rejecting callback {}", urlString);
+            log.warn("CallBack URL is blank; rejecting callback");
             return false;
         }
 
         if (allowedHosts.isEmpty()) {
-            log.warn("No allowed hosts configured; rejecting callback {}", urlString);
+            log.warn("No allowed hosts configured; rejecting callback");
             return false;
         }
 
@@ -55,7 +53,7 @@ public class CallableEndpointValidator implements ConstraintValidator<CallableEn
             try {
                 url = new URI(urlString).toURL();
             } catch (Exception e) {
-                log.error(String.format("Callback %s could not be verified", urlString), e);
+                log.error("Callback {} could not be verified", urlString, e);
                 return false;
             }
             String host = url.getHost();

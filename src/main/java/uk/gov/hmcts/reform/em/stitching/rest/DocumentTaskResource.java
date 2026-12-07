@@ -7,7 +7,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Valid;
@@ -30,7 +29,6 @@ import uk.gov.hmcts.reform.em.stitching.service.impl.DocumentTaskProcessingExcep
 
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.util.Collections;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -75,14 +73,8 @@ public class DocumentTaskResource {
     @PostMapping({"/document-tasks"})
     public ResponseEntity<DocumentTaskDTO> createDocumentTask(
             @Valid @RequestBody DocumentTaskDTO documentTaskDTO,
-            @RequestHeader(value = "Authorization") String authorisationHeader,
-            HttpServletRequest request) throws URISyntaxException, DocumentTaskProcessingException {
-
-        if (log.isDebugEnabled()) {
-            log.debug("REST request to save DocumentTask : {}, with headers {}",
-                documentTaskDTO,
-                Collections.list(request.getHeaderNames()));
-        }
+            @RequestHeader(value = "Authorization") String authorisationHeader)
+        throws URISyntaxException, DocumentTaskProcessingException {
 
         if (Objects.nonNull(documentTaskDTO.getId())) {
             throw new BadRequestAlertException(

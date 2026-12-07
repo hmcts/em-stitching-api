@@ -65,9 +65,8 @@ public class DocmosisConverter implements FileToPDFConverter {
 
             if (!response.isSuccessful()) {
                 String responseMsg = String.format(
-                        "Docmosis error code : (%s) for converting: %s with response msg: %s ",
+                        "Docmosis error code : (%s) for converting with response msg: %s ",
                                                    response.code(),
-                                                   file.getName(),
                                                    response.body().string()
                 );
                 logger.error(responseMsg);
